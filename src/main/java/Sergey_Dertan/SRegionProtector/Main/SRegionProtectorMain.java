@@ -1,5 +1,6 @@
 package Sergey_Dertan.SRegionProtector.Main;
 
+import Sergey_Dertan.SRegionProtector.WizardRGMenu;
 import Sergey_Dertan.SRegionProtector.BlockEntity.BlockEntityHealer;
 import Sergey_Dertan.SRegionProtector.Command.Admin.MigrateCommand;
 import Sergey_Dertan.SRegionProtector.Command.Admin.SaveCommand;
@@ -96,7 +97,7 @@ public final class SRegionProtectorMain extends PluginBase {
         this.initRegions();
 
         this.initEventsHandlers();
-
+        this.getServer().getPluginManager().registerEvents(new WizardRGMenu(), this);
         this.initCommands();
 
         this.registerBlockEntity();
