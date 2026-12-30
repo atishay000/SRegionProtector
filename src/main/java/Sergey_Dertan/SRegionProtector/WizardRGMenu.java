@@ -35,8 +35,10 @@ public class WizardRGMenu implements Listener {
         );
         form.addButton(new ElementButton("§l§aCreate Region\n§r§8Naya region claim karein"));
         form.addButton(new ElementButton("§l§eSelect Pos 1\n§r§8Pehla corner set karein"));
-        form.addButton(new ElementButton("§l§eSelect Pos 2\n§r§8Doosra corner set karein"));
+        form.addButton(new ElementButton("§l§eSelect Pos 2\n§r§8Doosra corner + Border lines"));
         form.addButton(new ElementButton("§l§6Get Region Wand\n§r§8Selection axe lein"));
+        form.addButton(new ElementButton("§l§dShow Border Lines\n§r§8Selected area ki lines dekhein"));
+        form.addButton(new ElementButton("§l§7Hide Border Lines\n§r§8Border lines hatayein"));
         form.addButton(new ElementButton("§l§bMy Regions (GUI)\n§r§8Apne regions aur flags manage karein"));
         form.addButton(new ElementButton("§l§3Region Info\n§r§8Is jagah ki info dekhein"));
         form.addButton(new ElementButton("§l§cDelete Region\n§r§8Apna region hatayein"));
@@ -76,17 +78,24 @@ public class WizardRGMenu implements Listener {
                     break;
                 case 2:
                     player.getServer().dispatchCommand(player, "rg pos2");
+                    player.getServer().dispatchCommand(player, "rg showborder");
                     break;
                 case 3:
                     player.getServer().dispatchCommand(player, "rg wand");
                     break;
                 case 4:
-                    player.getServer().dispatchCommand(player, "rg gui");
+                    player.getServer().dispatchCommand(player, "rg showborder");
                     break;
                 case 5:
-                    player.getServer().dispatchCommand(player, "rg info");
+                    player.getServer().dispatchCommand(player, "rg removeborders");
                     break;
                 case 6:
+                    player.getServer().dispatchCommand(player, "rg gui");
+                    break;
+                case 7:
+                    player.getServer().dispatchCommand(player, "rg info");
+                    break;
+                case 8:
                     openDeleteForm(player);
                     break;
             }
@@ -94,6 +103,7 @@ public class WizardRGMenu implements Listener {
             String name = ((FormResponseCustom) event.getResponse()).getInputResponse(0);
             if (name != null && !name.trim().isEmpty()) {
                 player.getServer().dispatchCommand(player, "rg create " + name.trim());
+                player.getServer().dispatchCommand(player, "rg removeborders");
             }
         } else if (formId == DELETE_MENU_ID && event.getResponse() instanceof FormResponseCustom) {
             String name = ((FormResponseCustom) event.getResponse()).getInputResponse(0);
