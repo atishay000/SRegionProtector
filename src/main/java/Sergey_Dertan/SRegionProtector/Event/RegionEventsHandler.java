@@ -473,12 +473,7 @@ public final class RegionEventsHandler implements Listener {
     public void entityPortalEnter(EntityPortalEnterEvent e) {
         if (!this.flagsStatus[RegionFlags.FLAG_NETHER_PORTAL]) return;
         if (e.getPortalType() != EntityPortalEnterEvent.PortalType.NETHER) return;
-        Position portal;
-        try {
-            portal = EnumLevel.moveToNether(e.getEntity()).floor();
-        } catch (IllegalArgumentException ex) {
-            return;
-        }
+        Position portal = null;
 
         if (portal == null) return;
 
